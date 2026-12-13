@@ -1,0 +1,285 @@
+/* Same palette as the portfolio: dark background, cyan accent */
+:root {
+  --bg: #1f242d;
+  --panel: #323946;
+  --text: #ffffff;
+  --muted: #b8c0cc;
+  --accent: #00eeff;
+  --o: #ffb347;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.app {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 32px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.top {
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The two halves of the page: settings and score | board */
+.side,
+.play {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---- Settings ---- */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.group[hidden] {
+  display: none;
+}
+
+.label {
+  width: 70px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.chip {
+  padding: 6px 14px;
+  border: 1.5px solid #4a5363;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* ---- Score ---- */
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.score {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.score .who {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.score strong {
+  font-size: 1.6rem;
+}
+
+.score.x strong {
+  color: var(--accent);
+}
+
+.score.o strong {
+  color: var(--o);
+}
+
+/* ---- Board ---- */
+.status {
+  min-height: 1.5em;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr); /* equal rows, so every square stays square */
+  gap: 10px;
+  width: min(100%, 380px, 48vh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: clamp(2.6rem, 13vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+
+.cell[data-mark="X"] {
+  color: var(--accent);
+}
+
+.cell[data-mark="O"] {
+  color: var(--o);
+}
+
+.cell:not(.blocked):hover {
+  background: #3b4352;
+  transform: translateY(-2px);
+}
+
+.cell.blocked {
+  cursor: default;
+}
+
+.cell[data-mark]:not([data-mark=""]) {
+  animation: pop 0.18s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+}
+
+.board.finished .cell:not(.win) {
+  opacity: 0.45;
+}
+
+.cell.win {
+  background: #26404a;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 18px rgba(0, 238, 255, 0.35);
+}
+
+/* ---- Buttons ---- */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  padding: 10px 22px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Wider screens: settings on the left, board on the right, so it all fits without scrolling */
+@media (min-width: 820px) {
+  .app {
+    max-width: 920px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 56px;
+    row-gap: 12px;
+    padding: 24px 24px 16px;
+  }
+
+  .top {
+    text-align: left;
+  }
+
+  .board {
+    width: min(100%, 400px, 64vh);
+  }
+
+  .footer {
+    grid-column: 1 / -1;
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
